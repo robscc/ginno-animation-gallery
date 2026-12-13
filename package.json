@@ -6,7 +6,8 @@
     "dev": "vite",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "build": "npm run check && vite build"
+    "build": "npm run check && vite build",
+    "build:plugin": "esbuild plugins/cycling/source.ts --bundle --minify --format=iife --legal-comments=none --outfile=plugins/cycling/scene.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
@@ -16,6 +17,7 @@
     "typescript": "5.9.3",
     "vite": "^7.3.7",
     "vite-plugin-singlefile": "^2.3.0",
-    "vitest": "^4.0.0"
+    "vitest": "^4.0.0",
+    "esbuild": "0.25.12"
   }
 }

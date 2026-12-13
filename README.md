@@ -26,6 +26,16 @@
 
 ![飞船近景](docs/kestrel.jpg)
 
+## 作为 Ginno 插件安装
+
+`plugins/cycling/` 是可直接安装的 Ginno 场景插件（`renderer: webgl`，Three.js 已打包进 `scene.mjs`）。把整个目录放进 Ginno 的场景目录，然后打开「今日会话」弹窗，在右上角的下拉框里选择：
+
+```sh
+mkdir -p ~/.ginno/scenes && cp -R plugins/cycling ~/.ginno/scenes/
+```
+
+场景在 Ginno 的沙箱里运行：Worker 中没有页面、存储和网络，只有坐标和画面回到宿主。星环目前仍是 Ginno 的内置场景，不在这个仓库里分发。
+
 ## 本地开发
 
 建议使用 Node.js 22.12+ 和 pnpm 9.15.1。
@@ -44,7 +54,7 @@ pnpm test
 pnpm build
 ```
 
-构建生成 `dist/index.html`。要刷新截图，在本机 Python 虚拟环境安装 Playwright 后运行以下命令。测试在 Chromium 离线模式下打开构建文件，覆盖两个场景、暂停播放、近景旋转缩放和窄屏布局。
+`pnpm build:plugin` 重新生成 `plugins/cycling/scene.mjs`（修改 `src/raceScene.ts`、`src/raceTrack.ts` 或 `plugins/cycling/source.ts` 后必须重跑并一起提交，CI 会核对）。构建生成 `dist/index.html`。要刷新截图，在本机 Python 虚拟环境安装 Playwright 后运行以下命令。测试在 Chromium 离线模式下打开构建文件，覆盖两个场景、暂停播放、近景旋转缩放和窄屏布局。
 
 ```sh
 python -m pip install playwright
