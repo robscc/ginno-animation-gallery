@@ -16,6 +16,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm build
+      - run: pnpm build:plugin
+      # The committed plugin must be what the sources build, so installs never run stale code.
+      - run: git diff --exit-code plugins/cycling/scene.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

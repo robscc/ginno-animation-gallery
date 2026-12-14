@@ -1,0 +1,9 @@
+{
+  "apiVersion": 1,
+  "id": "cycling",
+  "name": "自行车赛道",
+  "version": "1.0.0",
+  "renderer": "webgl",
+  "entry": "scene.mjs",
+  "maxActors": 18
+}
