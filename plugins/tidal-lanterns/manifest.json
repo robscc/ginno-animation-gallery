@@ -1,0 +1,9 @@
+{
+  "apiVersion": 1,
+  "id": "tidal-lanterns",
+  "name": "潮汐灯海",
+  "version": "1.0.0",
+  "renderer": "webgl",
+  "entry": "scene.mjs",
+  "maxActors": 12
+}

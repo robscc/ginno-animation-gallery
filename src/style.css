@@ -173,3 +173,10 @@ select {
     display: none;
   }
 }
+
+body[data-scene="tidal-lanterns"] #tools { top: auto; bottom: 8px; right: 8px; }
+body[data-scene="tidal-lanterns"] { --accent: #87f4e4; background: #070d20; }
+@media (max-width: 480px) {
+  nav { gap: 4px; }
+  nav button { padding: 10px 6px; font-size: 12px; }
+}
