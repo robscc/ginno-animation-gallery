@@ -6,13 +6,15 @@
     "dev": "vite",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "build": "npm run check && vite build"
+    "build:tidal": "esbuild plugins/tidal-lanterns/source.ts --bundle --minify --format=iife --legal-comments=none --outfile=plugins/tidal-lanterns/scene.mjs",
+    "build": "npm run check && npm run build:tidal && vite build"
   },
   "dependencies": {
     "three": "0.187.0"
   },
   "devDependencies": {
     "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
     "typescript": "5.9.3",
     "vite": "^7.3.7",
     "vite-plugin-singlefile": "^2.3.0",
