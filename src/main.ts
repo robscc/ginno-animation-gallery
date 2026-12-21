@@ -81,7 +81,7 @@ function clock() {
 function resize() {
   const { clientWidth: w, clientHeight: h } = surface;
   if (!w || !h) return;
-  track?.resize(w, h);
+  track?.resize(w, h, Math.min(devicePixelRatio, 1.6));
   space?.resize(w, h);
   tide?.resize(w, h, Math.min(devicePixelRatio, 2));
   draw(0);

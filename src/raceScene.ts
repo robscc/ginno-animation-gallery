@@ -5,7 +5,8 @@ import { INNER_PARKING, OUTER_PARKING, TRACK_COLORS, trackPoint, trackRadii, typ
 // The scene shares geometry across riders and uses the same track coordinates as the 2D cover.
 export function createRaceScene(canvas: HTMLCanvasElement) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+  // The pixel ratio arrives with resize(), so the scene also works in a worker (plugin protocol v2).
+  renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
@@ -129,9 +130,8 @@ export function createRaceScene(canvas: HTMLCanvasElement) {
     ell(scene, "#9cae77", x + 0.21, height * 0.91, z + 0.09, 0.4, height * 0.27, 0.36);
   });
 
-  const signCanvas = document.createElement("canvas");
-  signCanvas.width = 512;
-  signCanvas.height = 160;
+  // An OffscreenCanvas keeps the billboard texture worker-safe as well as page-safe.
+  const signCanvas = new OffscreenCanvas(512, 160);
   const ink = signCanvas.getContext("2d")!;
   ink.fillStyle = "#3b543e";
   ink.fillRect(0, 0, 512, 160);
@@ -225,9 +225,10 @@ export function createRaceScene(canvas: HTMLCanvasElement) {
   let height = 1;
 
   return {
-    resize(w: number, h: number) {
+    resize(w: number, h: number, pixelRatio = 1) {
       width = w;
       height = h;
+      renderer.setPixelRatio(Math.min(pixelRatio, 1.6));
       const aspect = width / height;
       const viewHeight = Math.max(18.8, 31 / aspect);
       Object.assign(camera, {

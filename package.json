@@ -7,7 +7,8 @@
     "check": "tsc --noEmit",
     "test": "vitest run",
     "build:tidal": "esbuild plugins/tidal-lanterns/source.ts --bundle --minify --format=iife --legal-comments=none --outfile=plugins/tidal-lanterns/scene.mjs",
-    "build": "npm run check && npm run build:tidal && vite build"
+    "build:plugin": "esbuild plugins/cycling/source.ts --bundle --minify --format=iife --legal-comments=none --outfile=plugins/cycling/scene.mjs",
+    "build": "npm run check && npm run build:tidal && npm run build:plugin && vite build"
   },
   "dependencies": {
     "three": "0.187.0"

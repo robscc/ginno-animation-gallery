@@ -34,6 +34,18 @@
 
 将 [manifest.json](plugins/tidal-lanterns/manifest.json) 和 [scene.mjs](plugins/tidal-lanterns/scene.mjs) 的原始文件放在 `${GINNO_HOME:-$HOME/.ginno}/scenes/tidal-lanterns/`，重开「今日会话」并选择「潮汐灯海」。需要支持外部 WebGL 场景的 Ginno。
 
+## 作为 Ginno 插件安装
+
+`plugins/cycling/` 与 `plugins/tidal-lanterns/` 都是可直接安装的 Ginno 场景插件。把需要的目录放进 Ginno 的场景目录，然后打开「今日会话」弹窗，在右上角的下拉框里选择。
+
+```sh
+mkdir -p ~/.ginno/scenes
+cp -R plugins/cycling ~/.ginno/scenes/
+cp -R plugins/tidal-lanterns ~/.ginno/scenes/
+```
+
+场景在 Ginno 的沙箱里运行。Worker 中没有页面、存储和网络，只有坐标和画面回到宿主。星环目前仍是 Ginno 的内置场景，不在这个仓库里分发。
+
 ## 本地开发
 
 建议使用 Node.js 22.12+ 和 pnpm 9.15.1。
@@ -52,7 +64,7 @@ pnpm test
 pnpm build
 ```
 
-构建生成 `dist/index.html`。要刷新截图，在本机 Python 虚拟环境安装 Playwright 后运行以下命令。测试在 Chromium 离线模式下打开构建文件，覆盖两个场景、暂停播放、近景旋转缩放和窄屏布局。
+`pnpm build:plugin` 重新生成自行车插件，`pnpm build:tidal` 重新生成潮汐灯海插件。构建生成 `dist/index.html`。要刷新截图，在本机 Python 虚拟环境安装 Playwright 后运行以下命令。测试在 Chromium 离线模式下打开构建文件，覆盖三个场景、暂停播放、近景旋转缩放和窄屏布局。
 
 ```sh
 python -m pip install playwright
