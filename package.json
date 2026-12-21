@@ -6,18 +6,19 @@
     "dev": "vite",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "build": "npm run check && vite build",
-    "build:plugin": "esbuild plugins/cycling/source.ts --bundle --minify --format=iife --legal-comments=none --outfile=plugins/cycling/scene.mjs"
+    "build:tidal": "esbuild plugins/tidal-lanterns/source.ts --bundle --minify --format=iife --legal-comments=none --outfile=plugins/tidal-lanterns/scene.mjs",
+    "build:plugin": "esbuild plugins/cycling/source.ts --bundle --minify --format=iife --legal-comments=none --outfile=plugins/cycling/scene.mjs",
+    "build": "npm run check && npm run build:tidal && npm run build:plugin && vite build"
   },
   "dependencies": {
     "three": "0.187.0"
   },
   "devDependencies": {
     "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
     "typescript": "5.9.3",
     "vite": "^7.3.7",
     "vite-plugin-singlefile": "^2.3.0",
-    "vitest": "^4.0.0",
-    "esbuild": "0.25.12"
+    "vitest": "^4.0.0"
   }
 }
